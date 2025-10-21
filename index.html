@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Prompt Studio - Professional Prompt Gallery &amp; Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <h1 class="brand-title">🎬 Cinematic Prompt Studio</h1>
+                    <p class="brand-tagline">Professional cinematic photography prompts &amp; customization tools</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn--secondary" id="randomPromptBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 3h5v5"/><path d="M8 21L21 8"/><path d="M21 3L8 16"/><path d="M3 7v10a4 4 0 004 4h10"/>
+                        </svg>
+                        Random Prompt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab nav-tab--active" data-tab="gallery">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    Gallery
+                </button>
+                <button class="nav-tab" data-tab="builder">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3h7a2 2 0 012 2v7"/><path d="M14 4L9 9"/><path d="M5 16L9 12"/><path d="M15 15l6 6"/><circle cx="16" cy="8" r="2"/>
+                    </svg>
+                    Prompt Builder
+                </button>
+                <button class="nav-tab" data-tab="saved">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+                    </svg>
+                    My Prompts <span class="saved-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Gallery Section -->
+        <section class="section gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <h2 class="section-title">Prompt Gallery</h2>
+                        <p class="section-subtitle">Discover and customize professional cinematic photography prompts</p>
+                    </div>
+                    <div class="gallery-controls">
+                        <div class="search-container">
+                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                            </svg>
+                            <input type="text" class="search-input" placeholder="Search prompts..." id="searchInput">
+                        </div>
+                        <div class="filter-container">
+                            <select class="filter-select" id="moodFilter">
+                                <option value="">All Moods</option>
+                            </select>
+                            <select class="filter-select" id="lightingFilter">
+                                <option value="">All Lighting</option>
+                            </select>
+                            <select class="filter-select" id="settingFilter">
+                                <option value="">All Settings</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Prompt cards will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Prompt Builder Section -->
+        <section class="section builder-section" id="builder" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Prompt Builder</h2>
+                    <p class="section-subtitle">Customize and enhance cinematic photography prompts</p>
+                </div>
+                <div class="builder-layout">
+                    <div class="builder-controls">
+                        <div class="control-group">
+                            <label class="control-label">Base Prompt</label>
+                            <select class="form-control" id="basePromptSelect">
+                                <option value="">Select a base prompt...</option>
+                            </select>
+                        </div>
+                        <div class="customization-panels">
+                            <div class="panel">
+                                <h4 class="panel-title">Subject</h4>
+                                <div class="option-grid" id="subjectOptions"></div>
+                            </div>
+                            <div class="panel">
+                                <h4 class="panel-title">Clothing &amp; Style</h4>
+                                <div class="option-grid" id="clothingOptions"></div>
+                            </div>
+                            <div class="panel">
+                                <h4 class="panel-title">Lighting</h4>
+                                <div class="option-grid" id="lightingOptions"></div>
+                            </div>
+                            <div class="panel">
+                                <h4 class="panel-title">Setting</h4>
+                                <div class="option-grid" id="settingOptions"></div>
+                            </div>
+                            <div class="panel">
+                                <h4 class="panel-title">Camera &amp; Technical</h4>
+                                <div class="option-grid" id="cameraOptions"></div>
+                            </div>
+                        </div>
+                        <div class="builder-actions">
+                            <button class="btn btn--secondary" id="generateVariationsBtn">Generate Variations</button>
+                            <button class="btn btn--secondary" id="resetBuilderBtn">Reset</button>
+                        </div>
+                    </div>
+                    <div class="builder-preview">
+                        <div class="preview-container">
+                            <h4 class="preview-title">Live Preview</h4>
+                            <div class="preview-content">
+                                <textarea class="preview-text" id="previewText" readonly placeholder="Select a base prompt to start customizing..."></textarea>
+                            </div>
+                            <div class="preview-actions">
+                                <button class="btn btn--primary" id="copyPreviewBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                    </svg>
+                                    Copy Prompt
+                                </button>
+                                <button class="btn btn--secondary" id="savePromptBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+                                    </svg>
+                                    Save to My Prompts
+                                </button>
+                            </div>
+                        </div>
+                        <div class="variations-container" id="variationsContainer" style="display: none;">
+                            <h4 class="variations-title">Generated Variations</h4>
+                            <div class="variations-list" id="variationsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Prompts Section -->
+        <section class="section saved-section" id="saved" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <h2 class="section-title">My Prompts</h2>
+                        <p class="section-subtitle">Your saved and customized cinematic photography prompts</p>
+                    </div>
+                    <div class="saved-actions">
+                        <button class="btn btn--secondary" id="exportPromptsBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Export All
+                        </button>
+                        <button class="btn btn--outline" id="clearAllPromptsBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                            </svg>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="saved-grid" id="savedGrid">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="empty-title">No saved prompts yet</h3>
+                        <p class="empty-description">Start building and saving prompts to see them here</p>
+                        <button class="btn btn--primary" onclick="switchTab('builder')">
+                            Go to Prompt Builder
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay" style="display: none;">
+        <div class="modal" id="promptModal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Prompt Details</h3>
+                <button class="modal-close" id="modalClose">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-content" id="modalContent"></div>
+            <div class="modal-actions" id="modalActions"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
